@@ -14,11 +14,17 @@
       "@global/*": [
         "src/shared/globals/*"
       ],
+      "@patient/*": [
+        "src/features/patients/*"
+      ],
       "@job/*": [
         "src/shared/jobs/*"
       ],
       "@middleware/*": [
         "src/shared/middleware/*"
+      ],
+      "@schema/*": [
+        "src/shared/schemas/*"
       ],
       "@type/*": [
         "src/shared/types/*"

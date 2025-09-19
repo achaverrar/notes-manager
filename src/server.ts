@@ -6,6 +6,7 @@ import envs from "@config/envs";
 import morganMiddleware from "@middleware/morgan.middleware";
 import errorHandler from "@middleware/error.handler.middleware";
 import { dashboardPath, setUpBullBoard } from "@job/queues";
+import v1 from "@root/routes.v1";
 import notFoundHandler from "@middleware/not.found.handler.middleware";
 
 export const createServer = () => {
@@ -22,7 +23,7 @@ export const createServer = () => {
         credentials: true,
         optionsSuccessStatus: 200,
         methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-      }),
+      })
     );
 
   const bullboard = setUpBullBoard();
@@ -31,6 +32,8 @@ export const createServer = () => {
   app.get("/health", (_req: Request, res: Response) => {
     res.json({ ok: true, environment: envs.NODE_ENV });
   });
+
+  app.use("/api/v1", v1);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

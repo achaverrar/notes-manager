@@ -88,8 +88,10 @@
   "_moduleAliases": {
     "@root": "build/src",
     "@config": "build/src/config",
+    "@patient": "build/src/features/patients",
     "@global": "build/src/shared/globals",
     "@middleware": "build/src/shared/middleware",
+    "@schema": "build/src/shared/schemas",
     "@job": "build/src/shared/jobs",
     "@type": "build/src/shared/types"
   }
