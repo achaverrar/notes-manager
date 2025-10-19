@@ -97,6 +97,8 @@ Build and start the server, background workers, and databases from the project r
 docker compose up --build -d
 ```
 
+The compose setup will automatically seed the database with patients on first run.
+
 #### Other command
 
 Stop all containers and remove associated volumes:
@@ -126,13 +128,19 @@ npm run prisma:generate
 npx prisma migrate dev
 ```
 
-5. Start the server and workers in development mode:
+5. Seed the database:
+
+```bash
+npx prisma migrate dev
+```
+
+6. Start the server and workers in development mode:
 
 ```bash
 npm run dev
 ```
 
-5A. Alternatively, run the server in production mode:
+6A. Alternatively, run the server in production mode:
 
 ```bash
 npm run build

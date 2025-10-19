@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsc-watch --sourceMap --onsuccess \"pm2 start ecosystem.dev.json --attach --watch\"",
     "start": "pm2 start ecosystem.json --attach",
-    "start:docker": "prisma migrate deploy && npm run start",
+    "start:docker": "prisma migrate deploy && node build/prisma/seed.js && npm run start",
     "stop": "pm2 stop ecosystem.json",
     "delete": "pm2 delete ecosystem.json",
     "build": "tsc",
@@ -16,7 +16,11 @@
     "lint:fix": "eslint --fix .",
     "prepare": "husky || true",
     "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev"
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:seed": "node --enable-source-maps -r dotenv/config build/prisma/seed.js"
+  },
+  "prisma": {
+    "seed": "node --enable-source-maps -r dotenv/config build/prisma/seed.js"
   },
   "keywords": [
     "clinical-notes",
