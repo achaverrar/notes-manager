@@ -114,13 +114,25 @@ npm i
 ```
 
 2. Make sure the databases defined in your `.env` are running and accessible
-3. Start the server and workers in development mode:
+3. Generate the Prisma client:
+
+```bash
+npm run prisma:generate
+```
+
+4. Apply the database migrations:
+
+```bash
+npx prisma migrate dev
+```
+
+5. Start the server and workers in development mode:
 
 ```bash
 npm run dev
 ```
 
-3A. Alternatively, run the server in production mode:
+5A. Alternatively, run the server in production mode:
 
 ```bash
 npm run build
@@ -137,6 +149,7 @@ npm start
 - Lint the project: `npm run lint`
 - Automatically fix linting issues: `npm run lint:fix`
 - Generate the Prisma client: `npm run prisma:generate`
+- Apply pending database migrations: `npm run prisma:generate`
 
 #### Useful endpoints
 

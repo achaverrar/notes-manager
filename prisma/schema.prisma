@@ -6,3 +6,44 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+enum NoteSourceType {
+  TEXT
+  AUDIO
+}
+
+enum NoteStatus {
+  PENDING
+  PROCESSED
+  FAILED
+}
+
+model Patient {
+  id        Int      @id @default(autoincrement())
+  firstName String   @map("first_name")
+  lastName  String   @map("last_name")
+  dob       DateTime @db.Date
+  mrn       String   @unique @db.VarChar(10)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  notes Note[]
+
+  @@map("patients")
+}
+
+model Note {
+  id           Int            @id @default(autoincrement())
+  patientId    Int            @map("patient_id")
+  status       NoteStatus
+  sourceType   NoteSourceType @map("source_type")
+  recordingUrl String?        @map("recording_url")
+  summary      String?        @db.VarChar(500)
+  content      String?
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime       @updatedAt @map("updated_at") @db.Timestamptz
+
+  patient Patient @relation(fields: [patientId], references: [id])
+
+  @@map("notes")
+}

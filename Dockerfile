@@ -30,4 +30,4 @@ RUN adduser --system --uid 1001 expressjs
 USER expressjs
 COPY --from=installer /server .
 
-CMD ["npm", "run", "start"]
+CMD ["npm", "run", "start:docker"]
