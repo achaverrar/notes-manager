@@ -1,0 +1,17 @@
+{
+  "apps": [
+    {
+      "name": "worker",
+      "script": "./build/src/shared/jobs/workers.js",
+      "autorestart": false,
+      "node_args": "--enable-source-maps -r dotenv/config"
+    },
+    {
+      "name": "server",
+      "script": "./build/src/app.js",
+      "instances": 2,
+      "exec_mode": "cluster",
+      "node_args": "--enable-source-maps -r dotenv/config"
+    }
+  ]
+}

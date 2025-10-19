@@ -1,0 +1,15 @@
+{
+  "apps": [
+    {
+      "name": "worker",
+      "script": "./build/src/shared/jobs/workers.js",
+      "autorestart": false
+    },
+    {
+      "name": "server",
+      "script": "./build/src/app.js",
+      "instances": 2,
+      "exec_mode": "cluster"
+    }
+  ]
+}

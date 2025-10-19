@@ -1,0 +1,39 @@
+{
+  "extends": "@tsconfig/node22/tsconfig.json",
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "rootDir": ".",
+    "outDir": "./build",
+    "baseUrl": ".",
+    "paths": {
+      "@config/*": [
+        "src/config/*"
+      ],
+      "@global/*": [
+        "src/shared/globals/*"
+      ],
+      "@job/*": [
+        "src/shared/jobs/*"
+      ],
+      "@middleware/*": [
+        "src/shared/middleware/*"
+      ],
+      "@type/*": [
+        "src/shared/types/*"
+      ],
+      "@root/*": [
+        "src/*"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "prisma/seed.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "build"
+  ]
+}
