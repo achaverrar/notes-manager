@@ -11,11 +11,14 @@
       "@config/*": [
         "src/config/*"
       ],
-      "@global/*": [
-        "src/shared/globals/*"
-      ],
       "@patient/*": [
         "src/features/patients/*"
+      ],
+      "@note/*": [
+        "src/features/notes/*"
+      ],
+      "@global/*": [
+        "src/shared/globals/*"
       ],
       "@job/*": [
         "src/shared/jobs/*"
@@ -25,6 +28,9 @@
       ],
       "@schema/*": [
         "src/shared/schemas/*"
+      ],
+      "@service/*": [
+        "src/shared/services/*"
       ],
       "@type/*": [
         "src/shared/types/*"

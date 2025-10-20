@@ -9,9 +9,8 @@ export const dashboardPath = "/jobs";
 
 const bullboardQueues: BullMQAdapter[] = [];
 
-// TODO: Create queues here
+export const notesQueue = createQueue(QueueName.NOTES);
 
-/*eslint-disable-next-line @typescript-eslint/no-unused-vars */
 function createQueue(name: QueueName) {
   const newQueue = new Queue(name, {
     connection,

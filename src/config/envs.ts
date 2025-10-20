@@ -25,6 +25,13 @@ const envSchema = z.object({
   POSTGRES_PASSWORD: z.string().min(1, "POSTGRES_PASSWORD is required"),
   DATABASE_URL: z.url("DATABASE_URL must be a valid URL"),
   REDIS_URL: z.url("REDIS_URL must be a valid URL"),
+  OPENAI_API_KEY: z.string().min(1, "OPENAI_API_KEY is required"),
+  OPENAI_SUMMARIZE_MODEL: z
+    .string()
+    .min(1, "OPENAI_SUMMARIZE_MODEL is required"),
+  OPENAI_TRANSCRIBE_MODEL: z
+    .string()
+    .min(1, "OPENAI_TRANSCRIBE_MODEL is required"),
   CLIENT_URL: z.url("CLIENT_URL must be a valid URL"),
 });
 

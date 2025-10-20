@@ -46,6 +46,7 @@
     "module-alias": "^2.2.3",
     "morgan": "^1.10.1",
     "multer": "^2.0.2",
+    "openai": "^6.5.0",
     "pm2": "^6.0.13",
     "redis": "^5.8.3",
     "socket.io": "^4.8.1",
@@ -92,6 +93,7 @@
     "@global": "build/src/shared/globals",
     "@middleware": "build/src/shared/middleware",
     "@schema": "build/src/shared/schemas",
+    "@service": "build/src/shared/services",
     "@job": "build/src/shared/jobs",
     "@type": "build/src/shared/types"
   }
